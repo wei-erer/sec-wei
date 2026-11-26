@@ -7,6 +7,7 @@ summary: 'HelloCTF PHPSerialize-labs 前六关通关记录：类实例化、属�
 ---
 
 > PHPSerialize-labs 是 HelloCTF 的 PHP 反序列化入门靶场，每关给一段源码，考点从「怎么让对象说话」一路推到「怎么让序列化串骗过权限检查」
+>
 > 这篇按关记：源码考什么、payload 怎么写、为什么这么写，flag 都留着方便回头对照
 
 ## Level 1：类的实例化
@@ -352,8 +353,8 @@ O:10:"privateKEY":1:{s:23:"\0privateKEY\0private_key";N;}
 | 修饰符 | 属性名前缀 | 长度怎么算 |
 | --- | --- | --- |
 | public | 什么都没有 | 名字本身的长度 |
-| protected | `\0*\0` | 2 个 NUL + `*` + 名字，所以 9 字符的名字写成 16 |
-| private | `\0类名\0` | 2 个 NUL + 类名 + 名字，`private_key`(11) + `privateKEY`(10) + 2 = 23 |
+| protected | `\0*\0` | `\0*\0`(3) + `protected_key`(13) = 16 |
+| private | `\0类名\0` | `\0`(1) + `privateKEY`(10) + `\0`(1) + `private_key`(11) = 23 |
 
 把 `N`（null）换成真正的值，长度字段跟着改
 

@@ -22,6 +22,11 @@
   --glow-rgb: 0, 255, 65;
   --glow: 0 0 10px rgba(var(--glow-rgb), 0.45);
   --glow-soft: 0 0 24px rgba(var(--glow-rgb), 0.18);
+  /* 代码块（深色主题：荧光绿终端纸） */
+  --code-bg: #060b07;
+  --code-fg: #dbeadf;
+  --code-line: #14331f;
+  --code-shadow: inset 0 1px 0 rgba(var(--glow-rgb), 0.06);
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas,
     'Microsoft YaHei', 'PingFang SC', monospace;
   --font-display: 'VT323', 'JetBrains Mono', Consolas, monospace;
@@ -49,6 +54,11 @@
   --glow-rgb: 10, 127, 63;
   --glow: none;
   --glow-soft: none;
+  /* 代码块（浅色主题：纸白卡片，不再是黑底） */
+  --code-bg: #f7fbf5;
+  --code-fg: #24352b;
+  --code-line: #b6d3bd;
+  --code-shadow: 0 1px 2px rgba(6, 32, 15, 0.05);
 }
 
 /* ── 基础 ────────────────────────────────────────────────────── */
@@ -1021,13 +1031,14 @@ main {
   position: relative;
   margin: 1.6em 0;
   padding: 34px 18px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--code-line);
   border-radius: var(--radius);
-  background: #060b07 !important;
+  background: var(--code-bg) !important;
+  color: var(--code-fg);
   overflow-x: auto;
   font-size: 13px;
   line-height: 1.75;
-  box-shadow: inset 0 1px 0 rgba(var(--glow-rgb), 0.06);
+  box-shadow: var(--code-shadow);
 }
 
 .prose pre code {
@@ -1036,6 +1047,28 @@ main {
   padding: 0;
   border: 0;
   font-size: inherit;
+  color: inherit;
+}
+
+/* shiki 双主题：浅色读 --shiki-light，深色读 --shiki-dark（颜色由 CSS 决定，不写死 inline） */
+.prose pre code span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+}
+
+[data-theme='light'] .prose pre {
+  color: var(--shiki-light, var(--code-fg));
+}
+
+[data-theme='dark'] .prose pre {
+  color: var(--shiki-dark, var(--code-fg));
+}
+
+[data-theme='dark'] .prose pre code span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
 }
 
 .prose pre[data-language]::before {

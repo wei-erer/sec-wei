@@ -5,30 +5,35 @@ import rehypeKatex from 'rehype-katex';
 import site from './src/site.config.mjs';
 
 // 代码高亮主题：荧光绿终端风（如需换回内置主题，把 theme 改成 'github-dark-default'）
+// 配色思路：绿色只留给关键字，字符串走琥珀、函数走青绿、变量近白、
+// 属性薄荷绿、修饰符（public/private）压暗一档，避免整块代码「一锅绿」
 const terminalTheme = {
   name: 'sec-wei-terminal',
   type: 'dark',
   colors: {
     'editor.background': '#060b07',
-    'editor.foreground': '#c8f7d4',
+    'editor.foreground': '#dbeadf',
   },
   settings: [
-    { settings: { foreground: '#c8f7d4', background: '#060b07' } },
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#5f9e78', fontStyle: 'italic' } },
-    { scope: ['string', 'string.quoted', 'string.template'], settings: { foreground: '#9ae6a0' } },
-    { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier'], settings: { foreground: '#00ff41' } },
-    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#5fd7a0' } },
-    { scope: ['constant.numeric', 'constant.language', 'constant.character'], settings: { foreground: '#ffd166' } },
-    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#d9ffe4' } },
-    { scope: ['entity.name.tag', 'entity.name.type', 'support.class'], settings: { foreground: '#00d17a' } },
-    { scope: ['entity.other.attribute-name'], settings: { foreground: '#ffd166' } },
-    { scope: ['keyword.operator'], settings: { foreground: '#66ffa0' } },
-    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#6f9c7c' } },
-    { scope: ['markup.heading', 'markup.bold'], settings: { foreground: '#00ff41', fontStyle: 'bold' } },
+    { settings: { foreground: '#dbeadf', background: '#060b07' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#5f7d6b', fontStyle: 'italic' } },
+    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#edc98a' } },
+    { scope: ['keyword', 'storage', 'storage.type', 'keyword.control'], settings: { foreground: '#2fe07a' } },
+    { scope: ['storage.modifier', 'keyword.other'], settings: { foreground: '#4fc98a' } },
+    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#56d3c2' } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'support.constant'], settings: { foreground: '#ffbf8a' } },
+    { scope: ['variable.other.property', 'variable.other.object.property'], settings: { foreground: '#a9e6c6' } },
+    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#e9f4ec' } },
+    { scope: ['entity.name.tag', 'entity.name.type', 'support.class', 'entity.name.class'], settings: { foreground: '#9fe3c2' } },
+    { scope: ['entity.other.attribute-name'], settings: { foreground: '#edc98a' } },
+    { scope: ['keyword.operator', 'operator'], settings: { foreground: '#8fdcaa' } },
+    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#6e8d7b' } },
+    { scope: ['punctuation.section.embedded'], settings: { foreground: '#4a7a5e' } },
+    { scope: ['markup.heading', 'markup.bold'], settings: { foreground: '#2fe07a', fontStyle: 'bold' } },
     { scope: ['markup.italic'], settings: { fontStyle: 'italic' } },
-    { scope: ['markup.inserted'], settings: { foreground: '#00ff41' } },
-    { scope: ['markup.deleted'], settings: { foreground: '#ff5f57' } },
-    { scope: ['invalid'], settings: { foreground: '#ff5f57' } },
+    { scope: ['markup.inserted'], settings: { foreground: '#2fe07a' } },
+    { scope: ['markup.deleted'], settings: { foreground: '#ff6b64' } },
+    { scope: ['invalid'], settings: { foreground: '#ff6b64' } },
   ],
 };
 

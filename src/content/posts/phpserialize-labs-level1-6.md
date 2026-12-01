@@ -1,5 +1,5 @@
 ---
-title: 'PHPSerialize-labs 靶场 level 1–6：从实例化到权限修饰符'
+title: 'PHPSerialize-labs 靶场 level 1–6'
 date: 2026-11-26
 category: ctf
 tags: ['php', '反序列化', 'ctf', 'phpserialize-labs']

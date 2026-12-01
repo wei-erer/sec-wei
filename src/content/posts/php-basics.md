@@ -1,5 +1,5 @@
 ---
-title: 'PHP 基本语法：从 <?php 到 $_GET'
+title: 'PHP 基本语法'
 date: 2026-10-30
 category: knowledge
 tags: ['php', 'web', 'basics']

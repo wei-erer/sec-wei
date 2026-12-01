@@ -1,5 +1,5 @@
 ---
-title: 'SQL 注入：从联合查询到堆叠注入'
+title: 'SQL 注入'
 date: 2026-12-01
 category: knowledge
 tags: ['sqli', 'mysql', 'sqlmap', 'web']

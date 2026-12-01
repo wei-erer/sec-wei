@@ -121,6 +121,7 @@ if (lightbox) {
 }
 
 /* ── 目录高亮 ────────────────────────────────────────────────── */
+const tocBox = document.querySelector('#toc');
 const tocLinks = [...document.querySelectorAll('[data-toc-link]')];
 
 if (tocLinks.length) {
@@ -132,6 +133,32 @@ if (tocLinks.length) {
 
   const heads = [...document.querySelectorAll('.prose h2[id], .prose h3[id]')];
   let tocTick = 0;
+  let activeLink = null;
+  let userScrollAt = 0;
+
+  // 用户自己滚过目录之后，短时间内不要抢滚动条
+  if (tocBox) {
+    const markUserScroll = () => {
+      userScrollAt = Date.now();
+    };
+    tocBox.addEventListener('wheel', markUserScroll, { passive: true });
+    tocBox.addEventListener('touchmove', markUserScroll, { passive: true });
+  }
+
+  // 目录比屏幕高的时候，让高亮那条始终留在框里（跟着页面走）
+  const keepActiveVisible = (a) => {
+    if (!tocBox || Date.now() - userScrollAt < 2500) return;
+    if (tocBox.scrollHeight <= tocBox.clientHeight + 4) return;
+    const box = tocBox.getBoundingClientRect();
+    const item = a.getBoundingClientRect();
+    const pad = 18;
+    if (item.top >= box.top + pad && item.bottom <= box.bottom - pad) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tocBox.scrollTo({
+      top: tocBox.scrollTop + (item.top - box.top) - tocBox.clientHeight / 2 + item.height / 2,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  };
 
   const syncToc = () => {
     tocTick = 0;
@@ -141,17 +168,30 @@ if (tocLinks.length) {
       else break;
     }
     if (!current && heads.length) current = heads[0];
-    tocLinks.forEach((a) => a.classList.remove('active'));
-    if (current) linkById.get(current.id)?.classList.add('active');
+    const next = current ? linkById.get(current.id) || null : null;
+    if (next === activeLink) return;
+    activeLink?.classList.remove('active');
+    activeLink = next;
+    if (activeLink) {
+      activeLink.classList.add('active');
+      keepActiveVisible(activeLink);
+    }
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!tocTick) tocTick = requestAnimationFrame(syncToc);
-    },
-    { passive: true }
-  );
+  const onScroll = () => {
+    if (!tocTick) tocTick = requestAnimationFrame(syncToc);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scrollend', syncToc, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('load', syncToc);
+  window.addEventListener('hashchange', () => requestAnimationFrame(syncToc));
+
+  // 字体是异步加载的，排版变化会让锚点错位、高亮停在上一节，加载完再对一次
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncToc).catch(() => {});
+  }
   syncToc();
 }
 

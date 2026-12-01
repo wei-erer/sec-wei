@@ -84,7 +84,8 @@ body {
   font-variant-ligatures: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* 这里不能用 overflow-x: hidden，它会让 body 变成滚动容器，右侧目录的 sticky 就失效了 */
+  overflow-x: clip;
 }
 
 body::before {
@@ -1180,6 +1181,28 @@ pre:hover .copy-btn,
   line-height: 1.7;
   border-left: 1px solid var(--line-soft);
   padding-left: 16px;
+  /* 目录长了要自己滚，滚动条做细一点，别把 220px 的栏挤没了 */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-gutter: stable;
+}
+
+.toc::-webkit-scrollbar {
+  width: 5px;
+}
+
+.toc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 0;
+  border-radius: 99px;
+}
+
+.toc::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dim);
 }
 
 .toc-title {
